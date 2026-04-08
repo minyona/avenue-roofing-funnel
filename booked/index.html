@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're Booked! | Avenue Roofing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+:root{--navy:#0d1b2a;--navy-mid:#1b2d45;--brand:#0080a2;--brand-light:#a3def5;--brand-dark:#006680;--brand-accent:#7dd3fc}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--navy) !important; }
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--navy) !important;
+    min-height: 100vh;
+    color: #ffffff;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+@keyframes checkPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ring {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.page-wrapper {
+    background: linear-gradient(180deg, var(--navy) 0%, #050d18 100%) !important;
+    min-height: 100vh;
+    width: 100%;
+}
+.header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-bottom: 2px solid var(--brand);
+    padding: 15px 20px;
+    text-align: center;
+}
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.logo { height: 50px; width: auto; }
+.header-text { color: #faf8f3; font-size: 0.9em; }
+.header-text span { color: var(--brand-accent); font-weight: 700; }
+
+.main-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.success-hero {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.6s ease-out;
+}
+.success-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    animation: checkPop 0.5s ease-out 0.2s both, pulse 2s ease-in-out infinite 0.7s;
+}
+.success-icon svg { width: 50px; height: 50px; color: #ffffff; }
+.success-hero h1 { font-size: 2.2em; font-weight: 800; color: #ffffff; margin-bottom: 10px; line-height: 1.2; }
+.success-hero h1 span { color: var(--brand-accent); }
+.success-hero p { color: rgba(255,255,255,0.7); font-size: 1.1em; max-width: 500px; margin: 0 auto; }
+
+.confirmation-box {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.05) 100%);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 16px;
+    padding: 25px 30px;
+    margin-bottom: 35px;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+.confirmation-box p { color: #4ade80; font-size: 1em; font-weight: 600; margin-bottom: 8px; }
+.confirmation-box .detail { color: #ffffff; font-size: 0.95em; }
+.confirmation-box .detail strong { color: var(--brand-accent); }
+
+.phone-cta {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+.phone-icon {
+    width: 70px; height: 70px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    animation: ring 1s ease-in-out infinite;
+}
+.phone-icon svg { width: 35px; height: 35px; color: #ffffff; }
+.phone-cta h3 { color: #ffffff; font-size: 1.1em; font-weight: 700; margin-bottom: 8px; }
+.phone-cta p { color: rgba(255, 255, 255, 0.92); font-size: 0.9em; margin-bottom: 15px; }
+.phone-cta a {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--navy);
+    font-size: 1.4em;
+    font-weight: 800;
+    padding: 12px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.phone-cta a:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+
+.next-steps {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,128,162,0.2);
+    border-radius: 16px;
+    padding: 35px 30px;
+    margin-bottom: 35px;
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+.next-steps h2 {
+    color: var(--brand-accent);
+    font-size: 1em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--brand) 0%, rgba(0,128,162,0.2) 100%);
+}
+.timeline-item { position: relative; margin-bottom: 25px; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 2px;
+    width: 18px; height: 18px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    border-radius: 50%;
+    border: 3px solid var(--navy);
+}
+.timeline-item h4 { color: #ffffff; font-size: 1em; font-weight: 700; margin-bottom: 5px; }
+.timeline-item p { color: rgba(255,255,255,0.6); font-size: 0.9em; line-height: 1.5; }
+
+.value-recap { margin-bottom: 35px; animation: fadeInUp 0.6s ease-out 0.4s both; }
+.value-recap h2 {
+    color: var(--brand-accent);
+    font-size: 1em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.value-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,128,162,0.15);
+    border-radius: 12px;
+    padding: 20px 15px;
+    text-align: center;
+}
+.value-item svg { width: 30px; height: 30px; color: #22c55e; margin-bottom: 10px; }
+.value-item h4 { color: #ffffff; font-size: 0.9em; font-weight: 700; margin-bottom: 5px; }
+.value-item p { color: rgba(255,255,255,0.6); font-size: 0.8em; }
+
+.team-message {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,128,162,0.2);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 35px;
+    animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+.team-message p { color: rgba(255,255,255,0.8); font-size: 1em; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+.team-signature { display: flex; align-items: center; gap: 15px; }
+.signature-avatar {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.1em;
+}
+.signature-text strong { display: block; color: #ffffff; font-size: 0.95em; }
+.signature-text span { color: rgba(255,255,255,0.5); font-size: 0.85em; }
+
+.quick-faq { margin-bottom: 35px; animation: fadeInUp 0.6s ease-out 0.6s both; }
+.quick-faq h2 {
+    color: var(--brand-accent);
+    font-size: 1em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.faq-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,128,162,0.15);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h4 { color: #ffffff; font-size: 0.95em; font-weight: 700; margin-bottom: 8px; }
+.faq-item p { color: rgba(255,255,255,0.6); font-size: 0.9em; line-height: 1.5; }
+
+.bottom-cta {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,128,162,0.2);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out 0.7s both;
+}
+.bottom-cta h3 { color: #ffffff; font-size: 1.1em; font-weight: 700; margin-bottom: 8px; }
+.bottom-cta p { color: rgba(255,255,255,0.6); font-size: 0.9em; margin-bottom: 20px; }
+.bottom-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.bottom-cta a:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,128,162,0.35); }
+.bottom-cta a svg { width: 20px; height: 20px; }
+
+.footer { text-align: center; padding: 30px 20px; border-top: 1px solid rgba(0,128,162,0.15); margin-top: 40px; }
+.footer-logo { height: 40px; margin-bottom: 15px; opacity: 0.8; }
+.footer p { color: rgba(255,255,255,0.5); font-size: 0.8em; }
+.footer a { color: var(--brand-accent); text-decoration: none; }
+
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; gap: 10px; }
+    .logo { height: 40px; }
+    .main-content { padding: 30px 15px 50px; }
+    .success-hero h1 { font-size: 1.7em; }
+    .success-icon { width: 80px; height: 80px; }
+    .success-icon svg { width: 40px; height: 40px; }
+    .phone-cta { padding: 25px 20px; }
+    .phone-cta a { font-size: 1.2em; padding: 12px 25px; }
+    .value-grid { grid-template-columns: 1fr; gap: 12px; }
+    .team-signature { flex-direction: column; text-align: center; }
+    .next-steps, .team-message, .bottom-cta { padding: 25px 20px; }
+}
+    </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '327029640396887');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=327029640396887&ev=PageView&noscript=1" /></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<div class="page-wrapper">
+
+<header class="header">
+    <div class="header-content">
+        <img src="../images/logo-light.svg" alt="Avenue Roofing" class="logo" />
+        <div class="header-text">
+            <span>CertainTeed SELECT ShingleMaster</span> &bull; FL Licensed &amp; Insured
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <div class="success-hero">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <h1>You're <span>All Set!</span></h1>
+        <p>Your inspection is booked. We've sent a confirmation to your email with all the details.</p>
+    </div>
+
+    <div class="confirmation-box">
+        <p>&#10003; Appointment Confirmed</p>
+        <div class="detail">Check your inbox for your confirmation email with <strong>date, time, and what to expect</strong>.</div>
+    </div>
+
+    <div class="phone-cta">
+        <div class="phone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6h13"></path>
+                <path d="M8 12h13"></path>
+                <path d="M8 18h13"></path>
+                <path d="M3 6h.01"></path>
+                <path d="M3 12h.01"></path>
+                <path d="M3 18h.01"></path>
+            </svg>
+        </div>
+        <h3>Need to Adjust Your Appointment?</h3>
+        <p>Use the scheduler to pick a new time in under a minute.</p>
+        <a href="/book">Update Appointment Time</a>
+    </div>
+
+    <div class="next-steps">
+        <h2>What Happens Next</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Confirmation Email (Within Minutes)</h4>
+                <p>You'll receive a confirmation email with your appointment details and next steps.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Day-Of Reminder</h4>
+                <p>You'll get a text reminder on the morning of your inspection so you know exactly when to expect us.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Full Roof + Attic Inspection (30-45 min)</h4>
+                <p>Our roofing expert will inspect your roof AND attic &mdash; with photos and video of everything &mdash; and give you an honest, line-item quote on the spot. No lump sums.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Your Decision, No Rush</h4>
+                <p>Take your time. No pushy sales tactics. If we're the right fit, great. If not, no hard feelings.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="value-recap">
+        <h2>What You're Getting</h2>
+        <div class="value-grid">
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h4>$250K Guarantee</h4>
+                <p>Third-party protection on every job</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h4>Line-Item Pricing</h4>
+                <p>Every dollar accounted for</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h4>Up to 60-Year Warranty</h4>
+                <p>CertainTeed certified materials</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-message">
+        <p>"Thanks for giving us the opportunity to earn your business. We know there are a lot of roofers out there &mdash; and most of them will say anything to get the job. That's not us. We'll give you an honest assessment, line-item pricing, and zero pressure. Most roofing companies sell you hope. We give you a plan. Looking forward to meeting you."</p>
+        <div class="team-signature">
+            <div class="signature-avatar">DG</div>
+            <div class="signature-text">
+                <strong>Devon Gray &amp; The Avenue Roofing Team</strong>
+                <span>CertainTeed SELECT ShingleMaster &bull; Jacksonville, FL</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-faq">
+        <h2>Quick Questions</h2>
+        <div class="faq-item">
+            <h4>Do I need to be home?</h4>
+            <p>Yes &mdash; we'll need access to inspect your attic and discuss findings with you. The whole thing takes about 30-45 minutes.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Will I get a quote the same day?</h4>
+            <p>Absolutely. You'll walk away with a complete, line-item written estimate &mdash; every dollar accounted for. No waiting days for a "proposal."</p>
+        </div>
+        <div class="faq-item">
+            <h4>Is there any obligation?</h4>
+            <p>None at all. If you decide we're not the right fit, just say so. No follow-up pressure, no games.</p>
+        </div>
+    </div>
+
+    <div class="bottom-cta">
+        <h3>Have a Friend Who Needs a Roof?</h3>
+        <p>Send them our way &mdash; we'll take care of them like family.</p>
+        <a href="/exclusive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Share Our Page
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <img src="../images/logo-light.svg" alt="Avenue Roofing" class="footer-logo" />
+    <p>&copy; 2026 Avenue Roofing LLC | FL Licensed &amp; Insured</p>
+</footer>
+
+</div>
+
+</body>
+</html>

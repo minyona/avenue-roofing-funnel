@@ -1,0 +1,5 @@
+# Canonical funnel routes
+/ /exclusive 302
+/exclusive /exclusive/index.html 200
+/book /book/index.html 200
+/booked /booked/index.html 200
