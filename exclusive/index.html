@@ -354,7 +354,7 @@ fbq('track', 'PageView');
 
     <div class="spots-counter">
         <div class="spots-header"><strong>Top 1% Guarantee Availability:</strong> <span id="spots-month">This Month</span></div>
-        <div class="spots-visual"><div class="spots-filled" id="spots-filled"></div><div class="spots-remaining" id="spots-remaining"></div></div>
+        <div class="spots-visual" id="spots-visual"></div>
         <div class="spots-bar"><div class="spots-bar-fill" id="progress-fill"></div></div>
         <div class="spots-footer">Only <strong id="spots-count">5</strong> spots remaining</div>
     </div>
@@ -546,11 +546,10 @@ const STATE_ABBREVIATIONS = {
     const msgs={0:"<strong>Winter roof check:</strong> Storms can expose hidden damage. Qualify now before small leaks become big problems.",1:"<strong>Pre-spring prep:</strong> February is the perfect time to check your roof before the busy season.",2:"<strong>Spring storms incoming:</strong> March rains reveal hidden leaks. Check your eligibility now.",3:"<strong>Peak season approaching:</strong> April storms mean roof problems. Check if you qualify today.",4:"<strong>Ideal roofing weather:</strong> May offers the best conditions. Qualified homes get priority scheduling.",5:"<strong>Summer schedule filling fast:</strong> Our busiest season. Lock in your Top 1% Guarantee spot now.",6:"<strong>Prime installation weather:</strong> Perfect roofing conditions. Qualified spots are limited.",7:"<strong>Summer's end approaching:</strong> Beat the fall rush. Check your eligibility now.",8:"<strong>Fall prep time:</strong> Last chance before storm season peaks. See if you qualify.",9:"<strong>Storm season reminder:</strong> October storms expose weak spots. Check your eligibility today.",10:"<strong>Last call before winter:</strong> Final window to qualify before the holidays.",11:"<strong>Year-end availability:</strong> Limited Top 1% Guarantee spots remain. Check now."};
     let sr=Math.round(15-(d/dim)*(15-3))+((d%3)-1);if(sr>15)sr=15;if(sr<3)sr=3;
     const sf=15-sr,pp=(sf/15)*100;
-    const me=document.getElementById('spots-month'),sc=document.getElementById('spots-count'),pf=document.getElementById('progress-fill'),sfe=document.getElementById('spots-filled'),sre=document.getElementById('spots-remaining'),sm=document.getElementById('seasonal-message'),hb=document.getElementById('header-month-badge');
+    const me=document.getElementById('spots-month'),sc=document.getElementById('spots-count'),pf=document.getElementById('progress-fill'),sv=document.getElementById('spots-visual'),sm=document.getElementById('seasonal-message'),hb=document.getElementById('header-month-badge');
     if(me)me.textContent=mos[mo];if(sc)sc.textContent=sr;if(pf)pf.style.width=pp+'%';
     if(hb){const ms='<strong>'+mos[mo]+' Availability</strong> \u2014 The Top 1% Roof Guarantee \u2014 Select NE Florida ZIP Codes Only';hb.innerHTML=ms}
-    if(sfe){sfe.innerHTML='';for(let i=0;i<sf;i++){const s=document.createElement('div');s.className='spot-box spot-filled';s.textContent='\u2713';sfe.appendChild(s)}}
-    if(sre){sre.innerHTML='';for(let i=0;i<sr;i++){const s=document.createElement('div');s.className='spot-box spot-available';s.textContent=(sf+i+1);sre.appendChild(s)}}
+    if(sv){sv.innerHTML='';for(let i=0;i<sf;i++){const s=document.createElement('div');s.className='spot-box spot-filled';s.textContent='\u2713';sv.appendChild(s)}for(let i=0;i<sr;i++){const s=document.createElement('div');s.className='spot-box spot-available';s.textContent=(sf+i+1);sv.appendChild(s)}}
     if(sm)sm.innerHTML=msgs[mo];
 })();
 
