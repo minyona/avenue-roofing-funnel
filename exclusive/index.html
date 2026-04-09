@@ -241,11 +241,11 @@ fbq('track', 'PageView');
                         <div class="question-label">Where is the property located?</div>
                         <div class="input-group">
                             <input type="text" class="survey-input" id="survey-street" placeholder="Street Address" autocomplete="street-address">
+                            <input type="text" class="survey-input" id="survey-city" placeholder="City" autocomplete="address-level2">
                             <div class="input-row">
-                                <input type="text" class="survey-input" id="survey-city" placeholder="City" autocomplete="address-level2">
-                                <input type="text" class="survey-input" id="survey-state" placeholder="State" value="FL" style="flex:0.7" autocomplete="address-level1">
+                                <input type="text" class="survey-input" id="survey-state" placeholder="State" value="FL" style="flex:0.4" autocomplete="address-level1">
+                                <input type="text" class="survey-input" id="survey-zip" placeholder="ZIP Code" style="flex:0.6" autocomplete="postal-code">
                             </div>
-                            <input type="text" class="survey-input" id="survey-zip" placeholder="ZIP Code" autocomplete="postal-code">
                         </div>
                         <div class="survey-nav-btns"><button class="survey-btn back-btn" onclick="prevSurveyQuestion()">&#8592; Back</button><button class="survey-btn next-btn" onclick="nextSurveyQuestion()" disabled>Continue &#8594;</button></div>
                     </div>
