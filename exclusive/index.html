@@ -22,6 +22,11 @@
         .hero-copy h1{color:#fff;font-size:2.6em;font-weight:800;line-height:1.12;margin-bottom:16px;letter-spacing:-0.02em}
         .hero-copy h1 .accent{color:var(--brand-accent)}
         .hero-sub{color:rgba(255,255,255,0.8);font-size:1.05em;line-height:1.6;margin-bottom:24px;max-width:520px}
+        .hero-price{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(0,128,162,0.12),rgba(0,128,162,0.06));border:2px solid rgba(0,128,162,0.35);border-radius:12px;padding:14px 22px;margin-bottom:24px}
+        .hero-price-amount{font-family:'Plus Jakarta Sans',sans-serif;font-size:2em;font-weight:800;color:var(--brand-accent);line-height:1}
+        .hero-price-detail{text-align:left}
+        .hero-price-label{color:#fff;font-size:0.92em;font-weight:700;line-height:1.3}
+        .hero-price-sub{color:rgba(255,255,255,0.55);font-size:0.75em;font-weight:500}
         .hero-checks{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
         .hero-check{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,0.9);font-size:0.92em;font-weight:500}
         .hero-check svg{width:20px;height:20px;flex-shrink:0;margin-top:1px;stroke:var(--brand-accent);fill:none;stroke-width:2.5}
@@ -137,8 +142,8 @@
         .notif{position:fixed;bottom:20px;left:20px;background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.15);padding:12px 18px;z-index:1000;transform:translateY(calc(100% + 40px));transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);max-width:340px;visibility:hidden}
         .notif.show{transform:translateY(0);visibility:visible}
         .notif-inner{display:flex;align-items:center;gap:10px}.notif-dot{width:24px;height:24px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7em;font-weight:800;flex-shrink:0}.notif-text{font-size:0.78em;color:var(--gray-dark)}
-        @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:24px}.hero-copy{text-align:center}.hero-copy h1{font-size:1.9em}.hero-checks{align-items:flex-start;text-align:left}.hero-social{justify-content:center}.hero-viewers{justify-content:center}}
-        @media(max-width:768px){.hero-section{padding:28px 16px 36px}.hero-copy h1{font-size:1.65em}.hero-sub{font-size:0.95em;margin:0 auto 20px}.hero-checks .hero-check{font-size:0.85em}
+        @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:24px}.hero-copy{text-align:center}.hero-copy h1{font-size:1.9em}.hero-price{justify-content:center}.hero-checks{align-items:flex-start;text-align:left}.hero-social{justify-content:center}.hero-viewers{justify-content:center}}
+        @media(max-width:768px){.hero-section{padding:28px 16px 36px}.hero-copy h1{font-size:1.65em}.hero-sub{font-size:0.95em;margin:0 auto 20px}.hero-price{padding:12px 16px;gap:10px}.hero-price-amount{font-size:1.6em}.hero-price-label{font-size:0.85em}.hero-price-sub{font-size:0.7em}.hero-checks .hero-check{font-size:0.85em}
         .trust-stats{grid-template-columns:repeat(2,1fr)}.comparison-grid{grid-template-columns:1fr}.benefits-grid{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}
         .footer-main{grid-template-columns:1fr;gap:22px}
         .trust-banner h2,.truth-section h2,.reviews-section h2,.faq-header h2,.final-cta h2{font-size:1.25em}.cta-section h2{font-size:1.35em}}
@@ -162,7 +167,7 @@ fbq('track', 'PageView');
 <body>
 
 <div class="top-bar">
-    <span id="header-month-badge"><strong>April Availability</strong> &mdash; The Top 1% Roof Guarantee &mdash; Select NE Florida ZIP Codes Only</span>
+    <span id="header-month-badge"><strong>Full Roof Replacements from $6,975*</strong> &mdash; Top 1% Guarantee &mdash; Select NE Florida ZIP Codes Only</span>
 </div>
 
 <section class="hero-section" id="estimate-form">
@@ -171,10 +176,18 @@ fbq('track', 'PageView');
             <div class="hero-cert"><span class="cert-dot"></span> CertainTeed SELECT ShingleMaster &mdash; Top 1% Nationally</div>
             <h1>See If Your Roof Qualifies for the <span class="accent">Top&nbsp;1% Guarantee</span></h1>
             <p class="hero-sub">Only 1% of roofing contractors in America can offer this: a $250,000 independent protection guarantee, factory-certified materials, and a full roof + attic inspection with photos and video. Available to select Northeast Florida homes only.</p>
+            <div class="hero-price">
+                <span class="hero-price-amount">$6,975*</span>
+                <div class="hero-price-detail">
+                    <div class="hero-price-label">Full Roof Replacements Starting At</div>
+                    <div class="hero-price-sub">Factory-certified materials &bull; Full scope &bull; Waste included</div>
+                </div>
+            </div>
             <div class="hero-checks">
                 <div class="hero-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>$250,000 third-party guarantee</strong> &mdash; covers contractor error &amp; material defects</span></div>
                 <div class="hero-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>Full roof + attic inspection</strong> &mdash; with photos &amp; video (almost no one checks the attic)</span></div>
                 <div class="hero-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>Line-item pricing</strong> &mdash; every dollar accounted for, no vague lump sums</span></div>
+                <div class="hero-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>Bring us any quote</strong> &mdash; we'll show you what they left out, line by line</span></div>
             </div>
             <div class="hero-social">
                 <div class="hero-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
@@ -294,9 +307,9 @@ fbq('track', 'PageView');
         <h2>Why NE Florida Homeowners Choose the Top 1% Guarantee</h2>
         <p>CertainTeed SELECT ShingleMaster &bull; 5.0 Google Rating (91 Reviews) &bull; FL Licensed &amp; Insured</p>
         <div class="trust-stats">
+            <div class="stat-item"><span class="stat-number">$6,975</span><span class="stat-label">Full Replacements From</span></div>
             <div class="stat-item"><span class="stat-number">$250K</span><span class="stat-label">Third-Party Protection</span></div>
             <div class="stat-item"><span class="stat-number">91</span><span class="stat-label">5-Star Reviews</span></div>
-            <div class="stat-item"><span class="stat-number">60yr</span><span class="stat-label">Max Warranty</span></div>
             <div class="stat-item"><span class="stat-number">Top 1%</span><span class="stat-label">Factory Certified</span></div>
         </div>
     </div>
@@ -344,9 +357,9 @@ fbq('track', 'PageView');
         <h2>Check If Your ZIP Code Qualifies</h2>
         <p class="cta-sub">We're extending the Top 1% Guarantee to homeowners in select NE Florida neighborhoods where we're already working. Same factory-certified installation, same $250K protection &mdash; only available in qualifying ZIP codes.</p>
         <div class="cta-features">
+            <div class="cta-feat">&#10003; From $6,975</div>
             <div class="cta-feat">&#10003; $250K guarantee</div>
-            <div class="cta-feat">&#10003; Free attic inspection</div>
-            <div class="cta-feat">&#10003; Line-item pricing</div>
+            <div class="cta-feat">&#10003; We'll beat any quote</div>
         </div>
         <button class="cta-btn-white" onclick="scrollToForm()">Check If I Qualify</button>
         <p class="cta-note">Limited spots &bull; Offer ends when schedule fills</p>
@@ -364,11 +377,11 @@ fbq('track', 'PageView');
     <div class="dark-strip">
         <span class="ds-badge">CLARITY OVER CONFUSION</span>
         <h3>Why Pay for Someone Else's Commission?</h3>
-        <p class="ds-text">Most roofers add 10-15% to your quote for sales commissions and give you a vague lump-sum price. Avenue Roofing gives you transparent line-item estimates and backs every job with a $250,000 protection guarantee most roofers can't even qualify for.</p>
+        <p class="ds-text">Most roofers quote "roof replacement, price" and call it a day. We quote full scope with line items &mdash; every material, every cost. When you compare apples to apples, other roofers can't compete. Where they offer 2 pieces of plywood, we offer 5. That's the difference between a lump sum and a real quote.</p>
         <div class="dark-strip-points">
-            <div class="ds-point">&#128737; $250K guarantee</div>
-            <div class="ds-point">&#128270; Full attic inspection</div>
-            <div class="ds-point">&#128203; Line-item pricing</div>
+            <div class="ds-point">&#128203; Full-scope line-item quotes</div>
+            <div class="ds-point">&#128737; $250K third-party guarantee</div>
+            <div class="ds-point">&#128176; From $6,975 &mdash; bring any quote, we'll beat it</div>
         </div>
         <button class="cta-btn-white" onclick="scrollToForm()">See If I Qualify</button>
     </div>
@@ -483,7 +496,8 @@ fbq('track', 'PageView');
         <div class="disclaimer-content">
             <p class="disclaimer-heading"><strong>Important Information</strong></p>
             <p><strong>Top 1% Guarantee:</strong> Refers to Avenue Roofing's status as a CertainTeed SELECT ShingleMaster contractor, a certification held by approximately the top 1% of roofing contractors nationally. The $250,000 protection guarantee is provided through an independent third-party guarantor covering contractor error and material defects.</p>
-            <p><strong>Qualification:</strong> Available to homes in select NE Florida ZIP codes where Avenue Roofing has active service capacity. Final pricing depends on roof size, pitch, materials, and complexity.</p>
+            <p><strong>*Starting Price:</strong> $6,975 starting price is based on a standard 15-square asphalt shingle roof replacement including waste removal. Final pricing depends on roof size, pitch, materials, complexity, and inspection findings. All jobs include full-scope line-item estimates.</p>
+            <p><strong>Qualification:</strong> Available to homes in select NE Florida ZIP codes where Avenue Roofing has active service capacity.</p>
             <p><strong>Free Inspection:</strong> Includes full roof + attic assessment, material options, and line-item pricing. No purchase required. No obligation.</p>
             <p class="disclaimer-meta"><strong>Meta Advertising Compliance:</strong> This advertisement appears on Meta platforms (Facebook/Instagram). Avenue Roofing LLC is solely responsible for this content. Not affiliated with Facebook, Instagram, or Meta Platforms, Inc.</p>
         </div>
@@ -548,7 +562,7 @@ const STATE_ABBREVIATIONS = {
     const sf=15-sr,pp=(sf/15)*100;
     const me=document.getElementById('spots-month'),sc=document.getElementById('spots-count'),pf=document.getElementById('progress-fill'),sv=document.getElementById('spots-visual'),sm=document.getElementById('seasonal-message'),hb=document.getElementById('header-month-badge');
     if(me)me.textContent=mos[mo];if(sc)sc.textContent=sr;if(pf)pf.style.width=pp+'%';
-    if(hb){const ms='<strong>'+mos[mo]+' Availability</strong> \u2014 The Top 1% Roof Guarantee \u2014 Select NE Florida ZIP Codes Only';hb.innerHTML=ms}
+    if(hb){const ms='<strong>Full Roof Replacements from $6,975*</strong> \u2014 Top 1% Guarantee \u2014 Select NE Florida ZIP Codes Only';hb.innerHTML=ms}
     if(sv){sv.innerHTML='';for(let i=0;i<sf;i++){const s=document.createElement('div');s.className='spot-box spot-filled';s.textContent='\u2713';sv.appendChild(s)}for(let i=0;i<sr;i++){const s=document.createElement('div');s.className='spot-box spot-available';s.textContent=(sf+i+1);sv.appendChild(s)}}
     if(sm)sm.innerHTML=msgs[mo];
 })();
